@@ -1,0 +1,18 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { getCollection, render } from 'astro:content';
+
+const entries = await getCollection('about');
+const entry = entries[0];
+let Content = null;
+if (entry) {
+  const rendered = await render(entry);
+  Content = rendered.Content;
+}
+---
+<Layout title="关于" description="关于这个博客和我">
+  <article class="about prose">
+    <h1>关于</h1>
+    {Content ? <Content /> : <p>这里还没有内容,去写作后台的“关于我”页面填写吧。</p>}
+  </article>
+</Layout>
