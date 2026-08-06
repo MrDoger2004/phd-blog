@@ -25,6 +25,13 @@ export default defineConfig({
     optimizeDeps: {
       exclude: ['@keystatic/core', '@keystatic/core/ui'],
     },
+    resolve: {
+      alias: {
+        // slate-react 引用 CJS 版 lodash,用 ESM 版替代以修复浏览器兼容
+        'lodash/debounce': 'lodash-es/debounce.js',
+        'lodash/throttle': 'lodash-es/throttle.js',
+      },
+    },
   },
   markdown: {
     processor: unified({
