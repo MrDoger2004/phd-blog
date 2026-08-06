@@ -1,15 +1,17 @@
 import { config, collection, singleton, fields } from '@keystatic/core';
 
-// 部署时在 Cloudflare Pages 环境变量里设置 KEYSTATIC_REPO=你的用户名/phd-blog
-const repo = process.env.KEYSTATIC_REPO ?? 'your-github-username/phd-blog';
+// 该配置会同时在服务器(API)和浏览器(后台界面)中加载。
+// 浏览器里没有 process,因此这里做环境安全判断,避免 ReferenceError。
+const env = typeof process === 'undefined' ? {} : (process.env ?? {});
+const isDev = import.meta.env.DEV || env.NODE_ENV === 'development';
+
+// 部署时在 Cloudflare 环境变量里设置 KEYSTATIC_REPO=你的用户名/phd-blog
+const repo = env.KEYSTATIC_REPO ?? 'your-github-username/phd-blog';
 
 const imageConfig = { directory: 'public/images', publicPath: '/images/' };
 
 export default config({
-  storage:
-    process.env.NODE_ENV === 'development'
-      ? { kind: 'local' }
-      : { kind: 'github', repo },
+  storage: isDev ? { kind: 'local' } : { kind: 'github', repo },
   ui: {
     brand: { name: '我的博士日志' },
     navigation: {
