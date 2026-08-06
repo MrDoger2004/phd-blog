@@ -14,7 +14,7 @@ const posts = defineCollection({
 });
 
 const about = defineCollection({
-  loader: glob({ pattern: 'about.mdx', base: './src/content' }),
+  loader: glob({ pattern: 'about.{md,mdx}', base: './src/content' }),
   schema: z.object({}),
 });
 

@@ -1,0 +1,33 @@
+backend:
+  name: github
+  repo: 你的用户名/phd-blog
+  branch: main
+
+# 本地写作:配合 `npm run admin` 启动的本地代理,直接读写本地文件
+local_backend: true
+
+media_folder: public/images
+public_folder: /images
+
+collections:
+  - name: posts
+    label: 博文
+    folder: src/content/posts
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: "标题", name: title, widget: string }
+      - { label: "日期", name: date, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD" }
+      - { label: "摘要", name: excerpt, widget: text, required: false }
+      - { label: "标签", name: tags, widget: list, default: [] }
+      - { label: "封面图", name: heroImage, widget: image, required: false }
+      - { label: "发布状态", name: status, widget: select, options: ["draft", "published"], default: "draft" }
+      - { label: "正文", name: body, widget: markdown }
+  - name: about
+    label: 关于我
+    files:
+      - name: about
+        label: "关于页内容"
+        file: src/content/about.md
+        fields:
+          - { label: "正文", name: body, widget: markdown }
