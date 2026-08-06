@@ -21,6 +21,11 @@ export default defineConfig({
   site: 'https://phd-blog.pages.dev',
   adapter,
   integrations: [react(), mdx(), keystatic()],
+  vite: {
+    optimizeDeps: {
+      exclude: ['@keystatic/core', '@keystatic/core/ui'],
+    },
+  },
   markdown: {
     processor: unified({
       remarkPlugins: [remarkMath],
