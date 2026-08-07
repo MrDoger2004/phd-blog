@@ -13,9 +13,8 @@ const adapter =
     ? cloudflare()
     : node({ mode: 'standalone' });
 
-// 部署后把 site 换成你的正式地址
 export default defineConfig({
-  site: 'https://phd-blog.pages.dev',
+  site: 'https://phd-blog.990363992.workers.dev',
   adapter,
   integrations: [mdx()],
   markdown: {

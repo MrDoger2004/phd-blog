@@ -1,6 +1,6 @@
 backend:
   name: github
-  repo: 你的用户名/phd-blog
+  repo: MrDoger2004/phd-blog
   branch: main
 
 # 后台界面语言:简体中文
