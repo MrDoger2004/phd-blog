@@ -1,5 +1,8 @@
 ---
 // 后台管理页(Decap CMS),静态资源在 public/admin/ 下
+// 按需渲染:让中间件能在每次请求时把 /admin 重定向到 /admin/,
+// 保证 Decap CMS 相对路径请求 config.yml 不会 404
+export const prerender = false;
 ---
 <!doctype html>
 <html lang="zh-CN">
@@ -10,6 +13,6 @@
     <title>内容管理后台</title>
   </head>
   <body>
-    <script is:inline src="/admin/decap-cms-app.js"></script>
+    <script is:inline src="/admin/decap-cms.js"></script>
   </body>
 </html>

@@ -3,6 +3,9 @@ backend:
   repo: 你的用户名/phd-blog
   branch: main
 
+# 后台界面语言:简体中文
+locale: zh_Hans
+
 # 本地写作:配合 `npm run admin` 启动的本地代理,直接读写本地文件
 local_backend: true
 

@@ -3,6 +3,9 @@ dist/
 # generated types
 .astro/
 
+# wrangler 本地运行状态
+.wrangler/
+
 # dependencies
 node_modules/
 
