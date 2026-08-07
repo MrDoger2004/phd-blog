@@ -13,9 +13,9 @@ npm run dev
 # 窗口 2:启动写作后台的本地代理
 npm run admin
 ```
-
 - 网站预览:http://localhost:4321
 - **写作后台:http://localhost:4321/admin**(本地模式,无需登录,保存直接写入项目文件)
+- 网站正式地址:https://phd-blog.990363992.workers.dev
 
 ## 写作说明
 
